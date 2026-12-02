@@ -3,6 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Control de gestión | EFT Caso 03</title>
+<link rel="stylesheet" href="equipo.css">
 <style>
 :root{--ink:#142d3d;--muted:#455e70;--plan:#006b5a;--ev:#28549b;--ac:#a05220;--line:#cddce2;--bg:#f5f8f9;--soft:#eaf5f2}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -63,6 +64,7 @@ section{scroll-margin-top:85px}details{padding:13px 0}
   <a class="back" href="../index.html#control">← Volver al dashboard del Caso 03</a><p class="eyebrow">Evaluación Final Transversal / Caso 03</p>
   <h1>El equipo, el presupuesto<br>y cada entrega.</h1>
   <p>Plan propuesto desde H0. Seis semanas, 30 días hábiles y una línea base de $13.225.000 CLP netos.</p>
+  <p style="margin-top:22px"><a class="back" href="#team-planning" style="color:#85e6cd;border-color:#427e73;margin-bottom:0">Planificar capacidad del equipo ↓</a></p>
 </header>
 <main>
   <nav aria-label="Secciones"><a href="#valor">Valor ganado</a><a href="#personas">Personas y capacidad</a><a href="#ejecucion">Registro de ejecución</a><a href="#operacion">Acuerdos y decisiones</a></nav>
@@ -347,4 +349,5 @@ $("modo").onchange=selectCut;
 $("corte").onchange=renderSummary;
 roleDetail();selectCut();
 </script>
+<script src="equipo.js"></script>
 </html>
