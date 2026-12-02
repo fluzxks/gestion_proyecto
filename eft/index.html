@@ -1,0 +1,350 @@
+<!doctype html>
+<html lang="es-CL">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Control de gestión | EFT Caso 03</title>
+<style>
+:root{--ink:#142d3d;--muted:#455e70;--plan:#006b5a;--ev:#28549b;--ac:#a05220;--line:#cddce2;--bg:#f5f8f9;--soft:#eaf5f2}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
+header{background:var(--ink);color:white;padding:40px max(24px,calc((100vw - 1160px)/2));}
+header p{color:#bfe9de;margin:0;max-width:60ch}h1{font-size:clamp(29px,6vw,54px);line-height:1.07;margin:8px 0 14px;letter-spacing:-.035em}
+main{max-width:1220px;padding:22px 25px 53px;margin:auto}nav{display:flex;gap:12px 24px;flex-wrap:wrap;margin:0 0 24px}a{color:var(--plan);text-underline-offset:3px}
+section{margin-bottom:24px;background:white;border:1px solid var(--line);border-radius:12px;padding:21px}
+h2{margin:0 0 8px;font-size:27px;letter-spacing:-.018em}h3{margin:21px 0 10px;font-size:19px}p{margin:8px 0 16px}.sub{color:var(--muted)}
+.toolbar,.legend{display:flex;flex-wrap:wrap;align-items:center;gap:9px 17px}.toolbar{margin:15px 0 10px}
+button,select,input{font:inherit;color:inherit}button,select{border:1px solid #afc4cb;border-radius:6px;background:#fff;padding:6px 10px}
+button{cursor:pointer}button:hover{background:var(--soft)}input:not([type=checkbox]){min-width:80px;width:100%;padding:4px 6px;border:1px solid #bbcbd3;border-radius:5px;background:#fffaf0}
+.summary{display:flex;flex-wrap:wrap;gap:8px 24px;padding:12px 14px;background:var(--soft);border-radius:8px;margin:12px 0}
+.summary dt{font-size:13px;color:var(--muted)}.summary dd{margin:1px 0;font-weight:720;font-size:21px}
+.table{overflow:auto;border:1px solid var(--line);border-radius:7px}table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e4edf0;vertical-align:top}thead th{background:#e6eef1}
+th[scope=row]{font-weight:650}.num{text-align:right;white-space:nowrap}td.code{white-space:nowrap}tbody tr:last-child>*{border-bottom:0}
+small{display:block;color:var(--muted);font-size:13px}.legend span::before{content:"";display:inline-block;width:18px;height:3px;background:var(--series);vertical-align:middle;margin-right:7px;border-radius:4px}
+input[type=checkbox]{width:1.15rem;height:1.15rem;accent-color:var(--plan)}
+.warn{color:#854100}.reading{padding:10px 13px;border-left:3px solid var(--plan);background:var(--soft)}
+.register-note{padding:9px 11px;border:1px solid #e1c897;border-radius:7px;background:#fff8e8}
+svg{display:block;width:100%;max-width:800px;margin:8px auto;font-family:system-ui,sans-serif}
+details{margin:12px 0}summary{cursor:pointer;color:var(--plan);font-weight:650}
+.gantt{min-width:790px}
+.gantt-row{display:grid;grid-template-columns:285px 1fr;align-items:center;gap:14px;padding:6px 11px;border-bottom:1px solid #e4edf0}
+.gantt-row:last-child{border-bottom:0}.gantt-row>span{font-size:14px}
+.gantt-weeks,.gantt-lane{display:grid}.gantt-weeks{grid-template-columns:repeat(6,1fr);text-align:center;font-weight:700}
+.gantt-lane{grid-template-columns:repeat(30,minmax(0,1fr));background:repeating-linear-gradient(90deg,#e7eff1 0 1px,transparent 1px calc(100% / 6));min-height:21px;align-items:center}
+.gantt-lane span{min-height:19px;background:#006b5a;color:white;text-align:center;font-size:11px;white-space:nowrap;border-radius:4px;margin-right:2px}
+.gantt-lane .parallel{background:#28549b}
+@media(max-width:570px){main{padding:14px 10px}section{padding:13px}header{padding-inline:20px}}
+@media print{header{padding:18px;background:white;color:var(--ink)}header p{color:var(--ink)}section{break-inside:avoid}nav,.toolbar{display:none}}
+
+:root{color-scheme:dark;--ink:#e7eef9;--muted:#a6b6ca;--plan:#64e3c0;--ev:#77aaff;--ac:#f1b579;--line:#2b3b50;--bg:#10151f;--soft:#172b30}
+body{background:radial-gradient(ellipse at 85% 0%,#23334c 0,transparent 42%),#10151f;color:var(--ink)}
+header{background:transparent;max-width:1220px;margin:auto;padding:34px 25px 30px}
+header p{color:var(--muted)}h1{max-width:850px;font-size:clamp(34px,5vw,62px);line-height:1.03;margin:16px 0 18px}
+main{padding-top:0}section{background:#182130;border-color:#2b3b50;border-radius:16px;padding:24px;box-shadow:0 12px 42px #00000013}
+nav{position:sticky;top:0;z-index:2;gap:8px;padding:12px 0;background:#10151ff2;backdrop-filter:blur(18px)}
+nav a,.back{display:inline-flex;padding:9px 15px;border:1px solid #33435c;border-radius:9px;text-decoration:none;color:#d8e7f6;font-size:14px}
+nav a:hover,.back:hover{background:#25384c;border-color:#64e3c0}
+h2{font-size:clamp(23px,3vw,30px);line-height:1.2}h3{color:#c8e7f3}
+button,select{background:#101925;border-color:#3a5067;color:#e7eef9;padding:8px 12px}
+input:not([type=checkbox]){background:#101925;border-color:#3a5067;color:#e7eef9}
+button:hover{background:#233b42}.summary{background:#101c29;padding:19px;display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));border:1px solid #304654}
+.summary dd{font-size:22px;font-weight:650;letter-spacing:-.025em}
+thead th{background:#223448;color:#c6ddec}td,th{border-bottom-color:#2b3b50}.gantt-row{border-color:#2b3b50}
+.gantt-lane{background:repeating-linear-gradient(90deg,#34465e 0 1px,transparent 1px calc(100% / 6))}
+.gantt-lane span{background:#286c61}.gantt-lane .parallel{background:#3b62a1}
+.reading{background:#142d31}.register-note{background:#332a1b;border-color:#735f39}.warn{color:#ffcb8b}
+.legend{font-size:14px;gap:20px}.toolbar{padding:12px 0}.back{margin-bottom:25px}
+.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;font-weight:700;color:#64e3c0!important}
+section{scroll-margin-top:85px}details{padding:13px 0}
+@media(max-width:570px){section{padding:18px 14px}header{padding:24px 17px}nav{position:static}nav a{font-size:13px;padding:7px 11px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}section{animation:entrar .5s ease both}@keyframes entrar{from{opacity:.5;transform:translateY(8px)}to{opacity:1;transform:none}}}
+@media print{body{background:#fff;color:#142d3d}section{background:#fff}nav,.back{display:none}}
+</style>
+<header>
+  <a class="back" href="../index.html#control">← Volver al dashboard del Caso 03</a><p class="eyebrow">Evaluación Final Transversal / Caso 03</p>
+  <h1>El equipo, el presupuesto<br>y cada entrega.</h1>
+  <p>Plan propuesto desde H0. Seis semanas, 30 días hábiles y una línea base de $13.225.000 CLP netos.</p>
+</header>
+<main>
+  <nav aria-label="Secciones"><a href="#valor">Valor ganado</a><a href="#personas">Personas y capacidad</a><a href="#ejecucion">Registro de ejecución</a><a href="#operacion">Acuerdos y decisiones</a></nav>
+  <section id="valor">
+    <h2>Curva acumulada de presupuesto y avance</h2>
+    <div class="toolbar">
+      <label for="modo">Vista</label>
+      <select id="modo"><option value="sim">Ejemplo simulado</option><option value="real">Registro real del piloto</option></select>
+      <label for="corte">Corte</label>
+      <select id="corte" aria-label="Semana de corte"></select>
+      <a href="#ejecucion">Ver registros de respaldo</a>
+    </div>
+    <p class="sub" id="fuente"></p>
+    <div class="legend" aria-hidden="true"><span style="--series:var(--plan)">PV · trabajo previsto</span><span style="--series:var(--ev)">EV · trabajo aceptado</span><span style="--series:var(--ac)">AC · costo incurrido</span></div>
+    <div id="curva"></div>
+    <dl id="indices" class="summary" aria-live="polite"></dl>
+    <p id="decision" aria-live="polite"></p>
+    <p id="ejemplo-corte" class="reading" hidden></p>
+    <div class="table"><table id="semanas"></table></div>
+    <p class="sub">PV y EV se valorizan a presupuesto. En el ejemplo, las series EV y AC terminan en S4. La curva equivale a costo planificado acumulado, distinto de la fecha efectiva de pago.</p>
+    <details><summary>Cómo se obtiene el presupuesto de cada hito</summary><p>Por paquete EDT y semana, sumamos las horas de cada persona por su tarifa y agregamos las provisiones programadas. Luego calculamos el 15% de contingencia sobre ese costo directo. Por ejemplo, 4.2/S4 suma 50 h por $1.120.000 de mano de obra, sin provisiones, y $168.000 de contingencia. Aporta $1.288.000 al PV desde S4. Al aceptar ese hito con evidencia, su mismo presupuesto entra al EV en la semana efectiva.</p><p>El BAC suma los 22 presupuestos de hito. Los $575.000 de reserva de gestión requieren autorización aparte y quedan fuera del BAC.</p></details>
+  </section>
+  <section id="personas">
+    <h2>Responsables y carga por semana</h2>
+    <p class="sub">Asignación propuesta. Confirma la disponibilidad real en H0 y protege las 112 horas de integración en D15 a D18.</p>
+    <div class="table"><table id="carga"></table></div>
+    <p>Ciencia de Datos llega a 40 h en S3 y BI a 36 h en S4. Jefe de proyecto y enlace con cliente dirige la revisión de capacidad con la asignación diaria. Si falta una persona, primero protege las tareas que habilitan las pruebas y verifica las horas y competencias de un reemplazo. Si no alcanza, presenta una nueva fecha al patrocinador.</p>
+    <p class="sub">Cada integrante declara fecha, semana, paquete, horas efectivas, tarifa e identificador del respaldo en la <a href="Registro_horas_y_gastos_EFT.csv" download>plantilla de horas y gastos</a>. El PM revisa la imputación por persona y consolida una sola vez la mano de obra en el cierre de costo.</p>
+    <label for="persona">Ver tareas de</label> <select id="persona"></select>
+    <div class="table"><table id="detalle"></table></div>
+    <details><summary>Ver horas presupuestadas por jornada</summary><div class="table"><table id="jornadas"></table></div></details>
+    <h3>Calendario de los 11 paquetes</h3>
+    <p class="sub">Días hábiles desde H0. Las dos barras azules se ejecutan en paralelo y ambas deben terminar para iniciar las pruebas con usuarios.</p>
+    <div class="table" tabindex="0" aria-label="Cronograma desplazable"><div id="gantt" class="gantt"></div></div>
+    <p class="sub">H1 en D8: fuente y reglas de calidad. H2 en D14: perfiles y estimador. H3 en D21: aceptación usuaria. H4 en D30: lotes en sombra y transferencia.</p>
+  </section>
+  <section id="ejecucion">
+    <h2>Aceptaciones y costo incurrido</h2>
+    <p id="registroNota" class="register-note"></p>
+    <h3>Cierres de costo</h3>
+    <p class="sub">En modo real, ingresa el costo incremental de cada semana, su referencia y el cierre confirmado. Registra cero cuando corresponda. Suma horas aprobadas por tarifa y costos no laborales conciliados. Si una factura ya contiene esas horas, evita imputarlas otra vez. El costo hasta el corte requiere todos los cierres anteriores.</p>
+    <div class="table"><table id="costos"></table></div>
+    <h3>Cierres de avance</h3>
+    <p class="sub">El PM revisa con los responsables qué hitos se aceptaron hasta el corte. Confirma cada semana con una referencia, incluso si no hubo nuevas aceptaciones. Este cierre permite ver el EV aunque el costo siga pendiente.</p>
+    <div class="table"><table id="avances"></table></div>
+    <h3>Hitos por paquete y semana</h3>
+    <p class="sub">La regla 0/100 reconoce el presupuesto completo de un hito cuando se acepta con respaldo. La dedicación o el avance parcial sirven para seguimiento, pero no generan EV. Un hito previsto en S4 y aceptado en S5 suma su EV en S5, una sola vez.</p>
+    <div class="table"><table id="paquetes"></table></div>
+    <p id="dependencias" class="sub" aria-live="polite"></p>
+    <div class="toolbar"><button id="descargar" type="button">Exportar corte CSV</button><button id="respaldar" type="button">Exportar registro real JSON</button><label for="importar">Recuperar registro real</label><input id="importar" type="file" accept=".json,application/json"></div>
+    <p id="guardado" class="sub" aria-live="polite"></p>
+  </section>
+  <section id="operacion">
+    <h2>Qué acuerda el equipo antes de empezar</h2>
+    <p><b>H0 y cliente.</b> Antes de iniciar un piloto, el PM pide al patrocinador aprobar alcance, fechas, capacidad y presupuesto. Marketing prioriza requisitos y firma las pruebas de usuario. TI y el dueño de datos confirman fuente, accesos y transferencia. Se estiman 24 h del lado cliente: 4 de patrocinio, 8 de TI/datos y 12 de Marketing. H0 sigue pendiente en el Caso 03: los registros que permite ingresar esta herramienta corresponden a una futura ejecución autorizada.</p>
+    <p><b>Revisión de evidencias.</b> Palomino respalda calidad y fuente. Lohaus documenta perfiles, métricas y alcance del estimador. Freymuth reúne la validación comercial. Carter respalda las pruebas técnicas y coordina la aceptación de usuario con Marketing. Díaz comprueba el cierre de avance y concilia costos al fin de cada semana.</p>
+    <p><b>Ritmo semanal.</b> Los dueños de paquete actualizan Kanban dos veces por semana. Si aparece un bloqueo avisan al PM el mismo día. El PM concilia los costos y reúne evidencia de los hitos el último día hábil. El patrocinador aprueba cambios de alcance, reserva y cierre.</p>
+    <p><b>Escalamiento propuesto.</b> Si SPI o CPI cae bajo 0,95, el PM revisa causas y presenta un plan de recuperación. Si proyecta dos días de atraso crítico o necesita reserva, lo eleva al patrocinador. El compromiso original se conserva para comparar antes de autorizar una nueva línea base.</p>
+    <p><b>Composición de la línea base.</b> Las 480 h se valorizan por rol y día. Se imputan $200.000 de infraestructura al inicio de la ingesta y $100.000 a cada bloque de talleres en S1, S4 y S6. El 15% de contingencia se distribuye sobre el costo directo de cada hito como supuesto de planificación. La reserva de gestión de $575.000 queda fuera del BAC de $13.225.000.</p>
+    <details><summary>Sensibilidades para decidir cambios</summary>
+      <ol>
+        <li><b>Tarifa.</b> Si el rol de Ciencia de Datos sube 10%, de $26.000 a $28.600 por hora, las 120 h agregan $312.000 directos. Con los porcentajes de reserva del plan, el BAC alternativo sería $13.583.800 y el costo máximo $14.174.400. Si el cambio corre solo sobre las 16 h planificadas para S5 y S6, suma $41.600 directos antes de considerar trabajo atrasado.</li>
+        <li><b>Capacidad.</b> Pasar de 8 h a 6 h diarias para Ciencia de Datos entre D11 y D15 deja 10 h sin cubrir. Ocho corresponden a modelamiento en D11–D14 y dos a integración en D15. El PM verifica reemplazo y dedicación antes de mantener las pruebas en D19.</li>
+        <li><b>Costo restante en S4.</b> El trabajo pendiente valorizado a presupuesto asciende a $4.854.150. Al sumarlo al costo incurrido del ejemplo, se proyectan $14.124.150. Si el costo del remanente cambia ±10%, la proyección va de $13.638.735 a $14.609.565. Para respetar el BAC, el costo restante no puede superar $3.955.000 y la eficiencia necesaria (TCPI) es 1,23. Todos los montos de este punto se calculan sobre la simulación.</li>
+      </ol>
+    </details>
+    <p class="sub">Fuentes: EDT, asignación, tarifas y presupuesto del Caso 03. Fórmulas de desempeño de la <a href="https://www.energy.gov/documents/doe-evms-gold-card-20190710pdf">guía DOE EVMS Gold Card</a>.</p>
+  </section>
+</main>
+<script id="base" type="application/json">{"rows": [{"s": 1, "edt": "1.1", "h": 28, "labor": 692000, "provision": 100000, "cont": 118800, "bac": 910800}, {"s": 1, "edt": "1.2", "h": 8, "labor": 202000, "provision": 0, "cont": 30300, "bac": 232300}, {"s": 1, "edt": "2.1", "h": 30, "labor": 648000, "provision": 200000, "cont": 127200, "bac": 975200}, {"s": 2, "edt": "1.2", "h": 8, "labor": 200000, "provision": 0, "cont": 30000, "bac": 230000}, {"s": 2, "edt": "2.1", "h": 8, "labor": 176000, "provision": 0, "cont": 26400, "bac": 202400}, {"s": 2, "edt": "2.2", "h": 30, "labor": 704000, "provision": 0, "cont": 105600, "bac": 809600}, {"s": 2, "edt": "3.1", "h": 40, "labor": 920000, "provision": 0, "cont": 138000, "bac": 1058000}, {"s": 3, "edt": "1.2", "h": 8, "labor": 200000, "provision": 0, "cont": 30000, "bac": 230000}, {"s": 3, "edt": "3.1", "h": 24, "labor": 552000, "provision": 0, "cont": 82800, "bac": 634800}, {"s": 3, "edt": "3.2", "h": 46, "labor": 1088000, "provision": 0, "cont": 163200, "bac": 1251200}, {"s": 3, "edt": "4.1", "h": 14, "labor": 334000, "provision": 0, "cont": 50100, "bac": 384100}, {"s": 3, "edt": "4.2", "h": 6, "labor": 120000, "provision": 0, "cont": 18000, "bac": 138000}, {"s": 4, "edt": "1.2", "h": 8, "labor": 200000, "provision": 0, "cont": 30000, "bac": 230000}, {"s": 4, "edt": "4.1", "h": 42, "labor": 943000, "provision": 0, "cont": 141450, "bac": 1084450}, {"s": 4, "edt": "4.2", "h": 50, "labor": 1120000, "provision": 0, "cont": 168000, "bac": 1288000}, {"s": 4, "edt": "5.1", "h": 25, "labor": 534000, "provision": 100000, "cont": 95100, "bac": 729100}, {"s": 5, "edt": "1.2", "h": 8, "labor": 200000, "provision": 0, "cont": 30000, "bac": 230000}, {"s": 5, "edt": "5.1", "h": 23, "labor": 530000, "provision": 0, "cont": 79500, "bac": 609500}, {"s": 5, "edt": "5.2", "h": 26, "labor": 528000, "provision": 0, "cont": 79200, "bac": 607200}, {"s": 6, "edt": "1.2", "h": 8, "labor": 204000, "provision": 0, "cont": 30600, "bac": 234600}, {"s": 6, "edt": "5.2", "h": 8, "labor": 161000, "provision": 0, "cont": 24150, "bac": 185150}, {"s": 6, "edt": "6.1", "h": 32, "labor": 744000, "provision": 100000, "cont": 126600, "bac": 970600}], "series": [{"s": 0, "pv": 0, "ev": 0, "ac": 0}, {"s": 1, "pv": 2118300, "ev": 2118300, "ac": 1770000}, {"s": 2, "pv": 4418300, "ev": 4418300, "ac": 3650000}, {"s": 3, "pv": 7056400, "ev": 7056400, "ac": 6210000}, {"s": 4, "pv": 10387950, "ev": 8370850, "ac": 9270000}, {"s": 5, "pv": 11834650, "ev": null, "ac": null}, {"s": 6, "pv": 13225000, "ev": null, "ac": null}], "roles": [{"id": "PM", "persona": "Jefe de proyecto y enlace con cliente", "rol": "Jefe de proyecto y enlace con cliente", "horas": "80", "tarifa": "25000", "responsabilidad": "Alcance, línea base, comité, cambios y entrega", "costo": "2000000"}, {"id": "DE", "persona": "Ingeniero de datos", "rol": "Ingeniero de datos", "horas": "100", "tarifa": "22000", "responsabilidad": "Ingesta, calidad, contratos de datos y trazabilidad", "costo": "2200000"}, {"id": "DS", "persona": "Científico de datos", "rol": "Científico de datos", "horas": "120", "tarifa": "26000", "responsabilidad": "Selección de K, modelos, métricas y límites", "costo": "3120000"}, {"id": "BI", "persona": "Analista de negocio y visualización", "rol": "Analista de negocio y visualización", "horas": "100", "tarifa": "20000", "responsabilidad": "Necesidades, acciones comerciales, tablero y adopción", "costo": "2000000"}, {"id": "QA", "persona": "QA e integración", "rol": "QA e integración", "horas": "80", "tarifa": "21000", "responsabilidad": "Automatización, pruebas, controles y liberación", "costo": "1680000"}], "asignacion": [{"dia": "1", "semana": "1", "edt": "1.1", "tarea": "Acta y requisitos", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "2", "semana": "1", "edt": "1.1", "tarea": "Acta y requisitos", "rol": "DE", "persona": "Ingeniero de datos", "horas": "4"}, {"dia": "2", "semana": "1", "edt": "1.1", "tarea": "Acta y requisitos", "rol": "DS", "persona": "Científico de datos", "horas": "4"}, {"dia": "2", "semana": "1", "edt": "1.1", "tarea": "Acta y requisitos", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "4"}, {"dia": "3", "semana": "1", "edt": "1.1", "tarea": "Acta y requisitos", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "3", "semana": "1", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "DS", "persona": "Científico de datos", "horas": "2"}, {"dia": "4", "semana": "1", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "5", "semana": "1", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "6"}, {"dia": "5", "semana": "1", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "5", "semana": "1", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "5", "semana": "1", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "DS", "persona": "Científico de datos", "horas": "2"}, {"dia": "5", "semana": "1", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "QA", "persona": "QA e integración", "horas": "4"}, {"dia": "6", "semana": "2", "edt": "2.1", "tarea": "Ingesta y diccionario", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "7", "semana": "2", "edt": "2.2", "tarea": "Calidad y contrato", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "2"}, {"dia": "7", "semana": "2", "edt": "2.2", "tarea": "Calidad y contrato", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "7", "semana": "2", "edt": "2.2", "tarea": "Calidad y contrato", "rol": "DS", "persona": "Científico de datos", "horas": "4"}, {"dia": "8", "semana": "2", "edt": "2.2", "tarea": "Calidad y contrato", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "8", "semana": "2", "edt": "2.2", "tarea": "Calidad y contrato", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "9", "semana": "2", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "9", "semana": "2", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "9", "semana": "2", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "10", "semana": "2", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "10", "semana": "2", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "10", "semana": "2", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "11", "semana": "3", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "11", "semana": "3", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "11", "semana": "3", "edt": "3.1", "tarea": "Segmentación comparada", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "12", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "12", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "12", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "13", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "14", "semana": "3", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "14", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "6"}, {"dia": "14", "semana": "3", "edt": "3.2", "tarea": "Estimador y reglas", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "15", "semana": "3", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "15", "semana": "3", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "QA", "persona": "QA e integración", "horas": "6"}, {"dia": "15", "semana": "3", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "6"}, {"dia": "16", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "DS", "persona": "Científico de datos", "horas": "2"}, {"dia": "16", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "QA", "persona": "QA e integración", "horas": "7"}, {"dia": "16", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "16", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "16", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "DS", "persona": "Científico de datos", "horas": "6"}, {"dia": "17", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "DE", "persona": "Ingeniero de datos", "horas": "3"}, {"dia": "17", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "17", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "17", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "18", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "DE", "persona": "Ingeniero de datos", "horas": "8"}, {"dia": "18", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "18", "semana": "4", "edt": "4.1", "tarea": "Pipeline y validaciones", "rol": "QA", "persona": "QA e integración", "horas": "6"}, {"dia": "18", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "18", "semana": "4", "edt": "4.2", "tarea": "Tablero y decisiones", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "4"}, {"dia": "19", "semana": "4", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "19", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "4"}, {"dia": "19", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "DS", "persona": "Científico de datos", "horas": "4"}, {"dia": "19", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "QA", "persona": "QA e integración", "horas": "4"}, {"dia": "20", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "8"}, {"dia": "20", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "20", "semana": "4", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "QA", "persona": "QA e integración", "horas": "4"}, {"dia": "21", "semana": "5", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "DE", "persona": "Ingeniero de datos", "horas": "7"}, {"dia": "21", "semana": "5", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "DS", "persona": "Científico de datos", "horas": "8"}, {"dia": "21", "semana": "5", "edt": "5.1", "tarea": "QA y aceptación de usuario", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "22", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "4"}, {"dia": "22", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "23", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "7"}, {"dia": "23", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "24", "semana": "5", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "24", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "7"}, {"dia": "24", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "25", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "4"}, {"dia": "25", "semana": "5", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "26", "semana": "6", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "DS", "persona": "Científico de datos", "horas": "4"}, {"dia": "26", "semana": "6", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "7"}, {"dia": "26", "semana": "6", "edt": "5.2", "tarea": "Piloto operativo en sombra", "rol": "QA", "persona": "QA e integración", "horas": "1"}, {"dia": "27", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "8"}, {"dia": "28", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "BI", "persona": "Analista de negocio y visualización", "horas": "5"}, {"dia": "28", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "DS", "persona": "Científico de datos", "horas": "4"}, {"dia": "28", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "2"}, {"dia": "29", "semana": "6", "edt": "1.2", "tarea": "Seguimiento y cambios", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "4"}, {"dia": "29", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "2"}, {"dia": "29", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "QA", "persona": "QA e integración", "horas": "8"}, {"dia": "30", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "DE", "persona": "Ingeniero de datos", "horas": "1"}, {"dia": "30", "semana": "6", "edt": "6.1", "tarea": "Transferencia y cierre", "rol": "PM", "persona": "Jefe de proyecto y enlace con cliente", "horas": "2"}], "plan": [{"id": "1.1", "tarea": "Acta y requisitos", "inicio_dia": "1", "fin_dia": "3", "duracion": "3", "dependencias": "", "responsable": "PM", "horas_persona": "28", "aceptacion": "Acta de alcance y criterios de aceptación", "justificacion": "Dos talleres de 2 h de duración. Las 28 h-persona incluyen preparación, participación, análisis y revisión con el sponsor.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "2.1", "tarea": "Ingesta y diccionario", "inicio_dia": "4", "fin_dia": "6", "duracion": "3", "dependencias": "1.1", "responsable": "DE", "horas_persona": "38", "aceptacion": "Fuente identificada, hash y diccionario", "justificacion": "Conexión a una fuente, mapeo de siete variables y revisión por pares. Incluye espera de acceso.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "2.2", "tarea": "Calidad y contrato", "inicio_dia": "7", "fin_dia": "8", "duracion": "2", "dependencias": "2.1", "responsable": "DE", "horas_persona": "30", "aceptacion": "Reglas de dominio, rechazos y calidad aceptados", "justificacion": "Perfilado, corrección de nombres y pruebas de dominios. Dos días para un archivo y feedback.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "3.1", "tarea": "Segmentación comparada", "inicio_dia": "9", "fin_dia": "11", "duracion": "3", "dependencias": "2.2", "responsable": "DS", "horas_persona": "64", "aceptacion": "K, centros, métricas y alternativas documentados", "justificacion": "45 ajustes de K-Means, comparadores y 20 submuestras. El cómputo es corto, el análisis requiere revisión.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "3.2", "tarea": "Estimador y reglas", "inicio_dia": "12", "fin_dia": "14", "duracion": "3", "dependencias": "3.1", "responsable": "DS", "horas_persona": "46", "aceptacion": "Árbol opcional, referencia y límites documentados", "justificacion": "Entrenamiento, revisión de errores por grupo y discusión de uso sin puntaje de gasto.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "4.1", "tarea": "Pipeline y validaciones", "inicio_dia": "15", "fin_dia": "18", "duracion": "4", "dependencias": "3.2", "responsable": "QA", "horas_persona": "56", "aceptacion": "Proceso por lotes con rutas mixtas y trazabilidad", "justificacion": "Persistencia, rutas por fila, rechazo, revisión de dominio y pruebas de integración.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "4.2", "tarea": "Tablero y decisiones", "inicio_dia": "15", "fin_dia": "18", "duracion": "4", "dependencias": "3.2", "responsable": "BI", "horas_persona": "56", "aceptacion": "Tablero usable, filtros y acciones aprobadas", "justificacion": "Construcción y dos rondas de revisión con negocio, en paralelo al pipeline.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "5.1", "tarea": "QA y aceptación de usuario", "inicio_dia": "19", "fin_dia": "21", "duracion": "3", "dependencias": "4.1,4.2", "responsable": "QA", "horas_persona": "48", "aceptacion": "Acta UAT sin defectos críticos", "justificacion": "Un día de prueba técnica, uno de validación usuaria y uno de correcciones y repetición.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "5.2", "tarea": "Piloto operativo en sombra", "inicio_dia": "22", "fin_dia": "26", "duracion": "5", "dependencias": "5.1", "responsable": "BI", "horas_persona": "34", "aceptacion": "Cinco lotes revisados sin envíos de campañas", "justificacion": "Una semana de observación del proceso diario. No estima conversión ni ROI comercial.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "6.1", "tarea": "Transferencia y cierre", "inicio_dia": "27", "fin_dia": "30", "duracion": "4", "dependencias": "5.2", "responsable": "PM", "horas_persona": "32", "aceptacion": "Manual, capacitación, respaldo y aceptación", "justificacion": "Preparar operación, taller de 2 h, correcciones y firma del cliente.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}, {"id": "1.2", "tarea": "Seguimiento y cambios", "inicio_dia": "1", "fin_dia": "30", "duracion": "30", "dependencias": "", "responsable": "PM", "horas_persona": "48", "aceptacion": "Seis reportes semanales y registro de cambios", "justificacion": "Coordinación distribuida durante todo el proyecto, control de riesgos y decisiones.", "estado": "Propuesto, no iniciado comercialmente", "horas_reales": "No registradas", "fecha_real": "No disponible"}], "capacidad": [{"rol": "PM", "S1": "26", "S2": "8", "S3": "8", "S4": "12", "S5": "8", "S6": "18", "total": "80"}, {"rol": "DE", "S1": "20", "S2": "32", "S3": "16", "S4": "20", "S5": "11", "S6": "1", "total": "100"}, {"rol": "DS", "S1": "8", "S2": "28", "S3": "40", "S4": "28", "S5": "8", "S6": "8", "total": "120"}, {"rol": "BI", "S1": "8", "S2": "10", "S3": "12", "S4": "36", "S5": "22", "S6": "12", "total": "100"}, {"rol": "QA", "S1": "4", "S2": "8", "S3": "22", "S4": "29", "S5": "8", "S6": "9", "total": "80"}]}</script>
+<script>
+"use strict";
+const base=JSON.parse(document.getElementById("base").textContent);
+const items=base.rows.map(r=>({...r,id:`${r.edt}/S${r.s}`}));
+const plan=Object.fromEntries(base.plan.map(t=>[t.id,t]));
+const people=Object.fromEntries(base.roles.map(role=>[role.id,role.persona]));
+const cap=Object.fromEntries(base.capacidad.map(item=>[item.rol,item]));
+const check={
+ "1.1/S1":"Acta y criterios acordados", "2.1/S1":"Fuente autorizada y huella registrada", "2.1/S2":"Diccionario revisado",
+ "2.2/S2":"Contrato de calidad y catálogo de rechazos", "3.1/S2":"Comparación de agrupaciones revisada", "3.1/S3":"Perfiles y métricas reproducibles",
+ "3.2/S3":"Estimador, error y límites revisados", "4.1/S3":"Contrato de entrada y casos de integración acordados", "4.1/S4":"Lote mixto ejecutado y conciliado",
+ "4.2/S3":"Guion de uso y boceto de tablero revisados", "4.2/S4":"Flujo del tablero validado con negocio",
+ "5.1/S4":"Evidencias de pruebas iniciales", "5.1/S5":"Acta UAT y correcciones validadas",
+ "5.2/S5":"Cuatro lotes en sombra registrados", "5.2/S6":"Quinto lote y revisión final", "6.1/S6":"Manual, capacitación y aceptación de cierre"
+};
+const criterion=id=>check[id]||"Reporte semanal y registro de cambios";
+const $=id=>document.getElementById(id);
+const money=n=>n===null?"Pendiente":"$"+n.toLocaleString("es-CL",{maximumFractionDigits:0});
+const ratio=(n,d)=>n===null||!d?null:n/d;
+const factor=n=>n===null?"Pendiente":n.toLocaleString("es-CL",{minimumFractionDigits:2,maximumFractionDigits:2});
+const sum=(rows,key)=>rows.reduce((n,r)=>n+r[key],0);
+const esc=value=>String(value??"").replace(/[&<>"']/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[x]));
+const weeks=[1,2,3,4,5,6];
+const storage="EFT-caso03-control-v1";
+const requirements=Object.fromEntries(items.map(item=>{
+ const previous=items.filter(r=>r.edt===item.edt&&r.s<item.s).at(-1);
+ const predecessors=plan[item.edt].dependencias.split(",").filter(Boolean)
+   .map(id=>items.filter(r=>r.edt===id).at(-1));
+ const ordered=item.edt==="1.2"?[]:[previous,...predecessors];
+ return [item.id,ordered.filter(Boolean).map(r=>r.id)];
+}));
+let reg={version:2,costs:{},progress:{},accepts:{}};
+function load(value){
+ if(![1,2].includes(value?.version)||!value.costs||!value.accepts||value.version===2&&!value.progress)throw Error("El archivo no corresponde al registro del EFT");
+ const restored={version:2,costs:{},progress:{},accepts:{}};
+ for(const s of weeks){
+   const c=value.costs[s];
+   if(c)restored.costs[s]={amount:typeof c.amount==="string"||typeof c.amount==="number"?String(c.amount):"",
+      ref:String(c.ref??"").slice(0,180),closed:c.closed===true};
+   const advance=value.progress?.[s];
+   if(advance)restored.progress[s]={ref:String(advance.ref??"").slice(0,180),closed:advance.closed===true};
+   else if(value.version===1&&closedCost(restored.costs[s])){
+     restored.progress[s]={ref:("Cierre conjunto anterior: "+restored.costs[s].ref).slice(0,180),closed:true};
+   }
+ }
+ for(const r of items){
+   const a=value.accepts[r.id];
+   if(a)restored.accepts[r.id]={week:weeks.includes(Number(a.week))?String(a.week):"",ref:String(a.ref??"").slice(0,180)};
+ }
+ return restored;
+}
+function closedCost(c){return Boolean(c?.closed&&/^\d+$/.test(c.amount)&&Number.isSafeInteger(Number(c.amount))&&c.ref.trim());}
+try{const saved=localStorage.getItem(storage);if(saved)reg=load(JSON.parse(saved));}catch{}
+function save(){
+ try{localStorage.setItem(storage,JSON.stringify(reg));$("guardado").textContent="Guardado en este navegador. Exporta el JSON para compartirlo o respaldarlo.";}
+ catch{$("guardado").textContent="El navegador bloqueó el guardado. Exporta el JSON antes de cerrar.";}
+}
+const missingCost=s=>!closedCost(reg.costs[s]);
+const missingProgress=s=>{const p=reg.progress[s];return !(p?.closed&&p.ref.trim());};
+function reviewAcceptance(){
+ const valid=new Map(), conflicts=new Map();
+ function evaluate(id){
+   if(valid.has(id))return valid.get(id);
+   const acceptance=reg.accepts[id];
+   const week=Number(acceptance?.week);
+   if(!weeks.includes(week)||!acceptance.ref.trim()){
+     if(acceptance?.week||acceptance?.ref.trim())conflicts.set(id,"Completa semana efectiva y referencia");
+     valid.set(id,false);
+     return false;
+   }
+   const blockers=requirements[id].filter(prior=>!evaluate(prior)||Number(reg.accepts[prior].week)>week);
+   if(blockers.length)conflicts.set(id,"Revisar predecesoras: "+blockers.join(", "));
+   valid.set(id,!blockers.length);
+   return !blockers.length;
+ }
+ items.forEach(r=>evaluate(r.id));
+ return {valid,conflicts};
+}
+const demoAC=base.series.slice(0,5).map((r,i,a)=>i===0?0:r.ac-a[i-1].ac);
+function numbers(acceptance=reviewAcceptance()){
+ const sim=$("modo").value==="sim", limit=Number($("corte").value||0);
+ return base.series.map(({s,pv,ev,ac})=>{
+   if(!s)return {s,pv,ev:0,ac:0};
+   if(s>limit)return {s,pv,ev:null,ac:null};
+   if(sim)return {s,pv,ev,ac};
+   const elapsed=weeks.filter(w=>w<=s);
+   const accepted=items.filter(r=>acceptance.valid.get(r.id)&&Number(reg.accepts[r.id].week)<=s);
+   const incomplete=[...acceptance.conflicts.keys()].some(id=>!reg.accepts[id].week||Number(reg.accepts[id].week)<=s);
+   const cumulativeCost=elapsed.reduce((acc,w)=>missingCost(w)?acc:acc+Number(reg.costs[w].amount),0);
+   return {s,pv,ev:elapsed.some(missingProgress)||incomplete?null:sum(accepted,"bac"),
+            ac:elapsed.some(missingCost)||!Number.isSafeInteger(cumulativeCost)?null:cumulativeCost};
+ });
+}
+const headings=columns=>"<thead><tr>"+columns.map(c=>`<th scope="col">${esc(c)}</th>`).join("")+"</tr></thead>";
+const tbody=rows=>"<tbody>"+rows.map(row=>"<tr>"+row.map((v,i)=>i?`<td>${v}</td>`:`<th scope="row">${v}</th>`).join("")+"</tr>").join("")+"</tbody>";
+const num=v=>`<div class="num">${esc(v)}</div>`;
+function graph(rows){
+ const unit=Math.max(3e6,Math.ceil(Math.max(...rows.flatMap(v=>[v.pv,v.ev??0,v.ac??0]))/3e6)*3e6);
+ const x=s=>66+s*105, y=v=>286-238*v/unit;
+ const axis=Array.from({length:6},(_,i)=>{
+   const n=unit*i/5;
+   return `<line x1="66" y1="${y(n)}" x2="696" y2="${y(n)}" stroke="#344359"/><text x="55" y="${y(n)+5}" text-anchor="end">${factor(n/1e6)}</text>`;
+ }).join("");
+ const series=[["pv","#64e3c0"],["ev","#77aaff"],["ac","#f1b579"]].map(([key,color])=>{
+   const points=rows.filter(r=>r[key]!==null);
+   return `<polyline points="${points.map(r=>x(r.s)+","+y(r[key])).join(" ")}" fill="none" stroke="${color}" stroke-width="3"/>`+
+     points.map(r=>`<circle cx="${x(r.s)}" cy="${y(r[key])}" r="4" fill="${color}"><title>${key.toUpperCase()} · S${r.s} · ${money(r[key])}</title></circle>`).join("");
+ }).join("");
+ $("curva").innerHTML=`<svg viewBox="0 0 734 326" role="img" aria-label="Curva acumulada PV, EV y AC. Debajo están todos los valores de la curva." fill="#adbed3" font-size="13"><text x="25" y="21">Millones CLP</text>${axis}${series}${rows.map(r=>`<text x="${x(r.s)}" y="309" text-anchor="middle">${r.s?"S"+r.s:"Inicio"}</text>`).join("")}</svg>`;
+}
+function renderSummary(){
+ const review=reviewAcceptance();
+ const sim=$("modo").value==="sim";
+ const values=numbers(review), cut=values[Number($("corte").value||0)];
+ const {pv,ev,ac}=cut, spi=ratio(ev,pv), cpi=ratio(ev,ac);
+ const sv=ev===null?null:ev-pv, cv=ev===null||ac===null?null:ev-ac;
+ $("fuente").textContent=sim?"Ejemplo ilustrativo. Los costos y las aceptaciones S1 a S4 son supuestos de simulación.":"H0 pendiente en el Caso 03. Usa esta vista para registrar respaldos de una futura ejecución autorizada.";
+ $("indices").innerHTML=[["PV previsto",money(pv)],["EV aceptado",money(ev)],["AC incurrido",money(ac)],["SPI · plazo",factor(spi)],["CPI · costo",factor(cpi)],["SV · EV − PV",money(sv)],["CV · EV − AC",money(cv)]].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join("");
+ const notes=[];
+ if(ev===null)notes.push("EV pendiente. Revisa los cierres de avance y las aceptaciones hasta el corte.");
+ if(ac===null)notes.push("AC pendiente. Revisa los cierres de costo hasta el corte.");
+ if(ac===0&&ev!==null)notes.push("CPI no aplica cuando AC es cero.");
+ if((spi!==null&&spi<0.95)||(cpi!==null&&cpi<0.95))notes.push("Desvío para revisar. El PM debe validar la ruta crítica, priorizar el trabajo pendiente y actualizar el costo a término.");
+ $("decision").textContent=notes.join(" ")||"Los índices disponibles no cruzan el umbral de 0,95. Revisa también los hitos y riesgos abiertos.";
+ const demoHint=$("ejemplo-corte");
+ demoHint.hidden=!sim||cut.s!==4;
+ demoHint.textContent=demoHint.hidden?"":"En S4 (D16–D20) quedan pendientes el flujo del tablero 4.2/S4 ($1.288.000) y las pruebas iniciales 5.1/S4 ($729.100). Ambos suman $2.017.100 de brecha entre PV y EV. El acta de aceptación de usuario corresponde a 5.1/S5.";
+ const conflicts=$("dependencias");
+ conflicts.textContent=sim||!review.conflicts.size?"":`Revisa ${review.conflicts.size} aceptación(es) pendiente(s) de respaldo o de predecesoras. El EV queda pendiente en el corte que incluye el conflicto.`;
+ $("paquetes").querySelectorAll("[data-validation]").forEach(message=>{
+   message.textContent=sim?"":review.conflicts.get(message.dataset.validation)||"";
+ });
+ graph(values);
+ $("semanas").innerHTML=headings(["Semana","Horas plan","Mano de obra","Provisiones","Contingencia","PV acumulado","EV acumulado","AC acumulado"])+tbody(
+   values.slice(1).map(r=>{const rs=items.filter(t=>t.s===r.s);return ["S"+r.s,num(sum(rs,"h")),num(money(sum(rs,"labor"))),num(money(sum(rs,"provision"))),num(money(sum(rs,"cont"))),num(money(r.pv)),num(money(r.ev)),num(money(r.ac))];}));
+}
+function renderRegisters(){
+ const sim=$("modo").value==="sim";
+ $("registroNota").textContent=sim?"Los registros de ejemplo son ilustrativos y no se incorporan al registro real.":"Modelo de seguimiento para un futuro piloto autorizado. El Caso 03 no tiene ejecución comercial registrada. Cada cierre de costo o avance se confirma por separado y se puede volver a abrir para corregirlo.";
+ $("costos").innerHTML=headings(["Semana","Costo del período (CLP)","Referencia de respaldo","Cierre revisado"])+tbody(weeks.map(s=>{
+   const c=reg.costs[s]||{};
+   return ["S"+s,sim?num(demoAC[s]===undefined?"Pendiente":money(demoAC[s])):
+      `<input type="number" min="0" step="1" aria-label="Costo S${s}" value="${esc(c.amount)}" data-cost="${s}" data-k="amount">`,
+      sim?(s<=4?"Supuesto de simulación":"Pendiente"):
+      `<input aria-label="Referencia costo S${s}" maxlength="180" value="${esc(c.ref)}" data-cost="${s}" data-k="ref">`,
+      sim?(s<=4?"Simulado":"Pendiente"):`<input type="checkbox" aria-label="Cierre revisado S${s}" data-cost="${s}" data-k="closed" ${c.closed?"checked":""}>`];
+ }));
+ $("avances").innerHTML=headings(["Semana","Referencia de revisión de hitos","Avance revisado"])+tbody(weeks.map(s=>{
+   const progress=reg.progress[s]||{};
+   return ["S"+s,sim?(s<=4?"Supuesto de simulación":"Pendiente"):
+      `<input aria-label="Referencia avance S${s}" maxlength="180" value="${esc(progress.ref)}" data-progress="${s}" data-k="ref">`,
+      sim?(s<=4?"Simulado":"Pendiente"):`<input type="checkbox" aria-label="Avance revisado S${s}" data-progress="${s}" data-k="closed" ${progress.closed?"checked":""}>`];
+ }));
+ $("paquetes").innerHTML=headings(["Paquete / semana","Evidencia esperada","Responsable","BAC por hito","Semana aceptada","Referencia"])+tbody(items.map(r=>{
+   const a=reg.accepts[r.id]||{}, accepted=r.s<4||r.s===4&&!["4.2","5.1"].includes(r.edt);
+   return [esc(r.id),esc(criterion(r.id)),esc(people[plan[r.edt].responsable]),num(money(r.bac)),
+     sim?(accepted?"S"+r.s:"Pendiente"):`<select data-item="${r.id}" data-k="week" aria-label="Semana aceptada de ${r.id}"><option value="">Pendiente</option>${weeks.map(w=>`<option value="${w}" ${String(w)===a.week?"selected":""}>S${w}</option>`).join("")}</select>`,
+     sim?(accepted?"Supuesto de simulación":"Pendiente"):`<input data-item="${r.id}" data-k="ref" aria-label="Respaldo de ${r.id}" maxlength="180" value="${esc(a.ref)}"><small class="warn" data-validation="${r.id}"></small>`];
+ }));
+}
+$("carga").innerHTML=headings(["Persona y rol",...weeks.map(w=>"S"+w),"Horas","Tarifa / hora","Costo RRHH"])+tbody(base.roles.map(role=>[
+ esc(role.persona)+`<small>${esc(role.rol)}</small>`,...weeks.map(w=>num(cap[role.id]["S"+w])),num(role.horas),num(money(+role.tarifa)),num(money(+role.costo))
+]));
+const weekLabels=weeks.map(s=>`<span>S${s}<small>D${s*5-4} a D${s*5}</small></span>`).join("");
+$("gantt").innerHTML=`<div class="gantt-row"><strong>Paquete y responsable</strong><div class="gantt-weeks">${weekLabels}</div></div>`+
+  base.plan.map(t=>`<div class="gantt-row"><span><b>${esc(t.id)}</b> ${esc(t.tarea)} <small>${esc(people[t.responsable])} · D${Number(t.inicio_dia)} a D${Number(t.fin_dia)}</small></span><div class="gantt-lane" aria-hidden="true"><span class="${["4.1","4.2"].includes(t.id)?"parallel":""}" style="grid-column:${Number(t.inicio_dia)} / ${Number(t.fin_dia)+1}"></span></div></div>`).join("");
+$("persona").innerHTML=base.roles.map(r=>`<option value="${r.id}">${esc(r.persona)}</option>`).join("");
+function roleDetail(){
+ const role=base.roles.find(x=>x.id===$("persona").value);
+ const assignments=base.asignacion.filter(x=>x.rol===role.id);
+ $("detalle").innerHTML=headings(["EDT","Paquete","Papel","Horas","Costo","Criterio del paquete"])+tbody([...new Set(assignments.map(x=>x.edt))].map(id=>{
+   const task=plan[id],hours=assignments.filter(x=>x.edt===id).reduce((a,x)=>a+Number(x.horas),0);
+   return [id,esc(task.tarea),task.responsable===role.id?"Responsable":"Colabora",num(hours),num(money(hours*role.tarifa)),esc(task.aceptacion)];
+ }));
+ $("jornadas").innerHTML=headings(["Día hábil","EDT","Tarea","Horas"])+tbody(assignments.map(r=>["D"+r.dia,r.edt,esc(r.tarea),num(r.horas)]));
+}
+function selectCut(){
+ const sim=$("modo").value==="sim";
+ $("corte").innerHTML=(sim?weeks.slice(0,4):weeks).map(s=>`<option value="${s}">S${s}</option>`).join("");
+ $("corte").value=sim?"4":"1";
+ renderRegisters();
+ renderSummary();
+}
+function track(e){
+ const {cost,progress,item,k}=e.target.dataset;
+ if(!k)return;
+ const fields=cost?reg.costs:progress?reg.progress:reg.accepts;
+ const id=cost||progress||item;
+ fields[id]??=(cost?{amount:"",ref:"",closed:false}:progress?{ref:"",closed:false}:{week:"",ref:""});
+ fields[id][k]=e.target.type==="checkbox"?e.target.checked:e.target.value;
+ save();
+ renderSummary();
+}
+function download(name,type,value){
+ const url=URL.createObjectURL(new Blob([value],{type}));
+ const a=document.createElement("a");a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+$("descargar").onclick=()=>{
+ const mode=$("modo").value==="sim"?"SIMULACIÓN":"REGISTRO REAL";
+ const rows=numbers().slice(1).map(({s,pv,ev,ac})=>[mode,s,pv,ev??"",ac??"",ev===null?"":ev-pv,ev===null||ac===null?"":ev-ac]);
+ download("Curva_EFT_Caso03.csv","text/csv;charset=utf-8","\uFEFF"+[["Tipo","Semana","PV_CLP","EV_CLP","AC_CLP","SV_CLP","CV_CLP"],...rows].map(r=>r.join(";")).join("\r\n"));
+};
+$("respaldar").onclick=()=>download("Registro_real_EFT_Caso03.json","application/json",JSON.stringify(reg,null,2));
+$("importar").onchange=async e=>{
+ try{if(e.target.files[0]){reg=load(JSON.parse(await e.target.files[0].text()));save();renderRegisters();renderSummary();}}
+ catch(error){$("guardado").textContent="No se cargó el registro. "+error.message;}
+ e.target.value="";
+};
+$("ejecucion").addEventListener("change",track);
+$("persona").onchange=roleDetail;
+$("modo").onchange=selectCut;
+$("corte").onchange=renderSummary;
+roleDetail();selectCut();
+</script>
+</html>
